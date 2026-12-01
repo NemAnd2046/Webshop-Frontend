@@ -11,12 +11,36 @@ export const getCategs = async () => {
 	}
 };
 
-export const getProducts = async (categId = "") => {
+export const getProducts = async (categId = "", searchText) => {
 	try {
+		const query = searchText?.trim() ?? "";
 		const url = categId
 			? `${baseURL}products/${categId}`
-			: `${baseURL}products`;
+			: query
+				? `${baseURL}products/search/${encodeURIComponent(query)}`
+				: `${baseURL}products`;
 		const response = await axios.get(url);
+
+		return response.data;
+	} catch (error) {
+		console.log(error);
+	}
+};
+
+export const getCart = async () => {
+	try {
+		const response = await axios.get(baseURL + "cart");
+
+		return response.data;
+	} catch (error) {
+		console.log(error);
+	}
+};
+
+export const addToCart = async (prodId, qty=1) => {
+	try {
+		const newItem = { prodId, qty };
+		const response = await axios.post(baseURL + "cart", newItem);
 		return response.data;
 	} catch (error) {
 		console.log(error);

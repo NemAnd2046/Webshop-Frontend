@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Cart from "./pages/Cart";
+import { CartProvider } from "./context/CartContext";
 
 const myRouter = createBrowserRouter([
 	{
@@ -13,6 +14,7 @@ const myRouter = createBrowserRouter([
 		children: [
 			{ index: true, element: <Home /> },
 			{ path: "products", element: <Products /> },
+			{ path: "products/search/:searchText", element: <Products /> },
 			{ path: "products/:categId", element: <Products /> },
 			{ path: "cart", element: <Cart /> },
 		],
@@ -20,7 +22,11 @@ const myRouter = createBrowserRouter([
 ]);
 
 const App = () => {
-	return <RouterProvider router={myRouter} />;
+	return (
+		<CartProvider>
+			<RouterProvider router={myRouter} />
+		</CartProvider>
+	);
 };
 
 export default App;

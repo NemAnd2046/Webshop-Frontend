@@ -1,10 +1,15 @@
 import React from "react";
 import { NavLink } from "react-router";
 import { FaShoppingCart } from "react-icons/fa";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 const MyHeader = () => {
+	const { cartCount } = useContext(CartContext);
+
 	const navLinkClass = ({ isActive }) =>
 		`${isActive ? "text-fuchsia-500" : ""} flex items-center font-bold`;
+
 	return (
 		<header className="flex bg-white p-4 items-center justify-between">
 			<NavLink
@@ -18,7 +23,14 @@ const MyHeader = () => {
 					Termékek
 				</NavLink>
 				<NavLink className={navLinkClass} to="/cart">
-					<FaShoppingCart />
+					<div className="indicator">
+						{cartCount > 0 && (
+							<span className="indicator-item badge badge-secondary badge-sm px-1">
+								{cartCount}
+							</span>
+						)}
+						<FaShoppingCart className="text-xl" />
+					</div>
 				</NavLink>
 			</div>
 		</header>

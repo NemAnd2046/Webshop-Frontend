@@ -10,7 +10,7 @@ const CategCard = ({ data }) => {
 						className="w-full h-full object-cover"
 						src={data.thumbnail}
 						alt={data.name}
-						onError={(e) => (e.target.src = "ImagePlaceholder.png")}
+						onError={(e) => (e.target.src = "/ImagePlaceholder.png")}
 					/>
 				</figure>
 				<div className="card-body justify-end">

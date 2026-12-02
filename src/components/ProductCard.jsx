@@ -1,19 +1,24 @@
 import React from "react";
 import { useContext } from "react";
+import { useState } from "react";
 import { CartContext } from "../context/CartContext";
 import { addToCart } from "../utils";
+import { MyMessage } from "./MyMessage";
 
 const ProductCard = ({ data }) => {
 	const { refreshCart } = useContext(CartContext);
+	const [message, setMessage] = useState("");
+	const [error, setError] = useState(false);
 
 	const handleAddToCart = async () => {
 		try {
 			const itemData = await addToCart(data.id);
-			//frissítjül a context kosarat
+			setMessage(itemData.msg);
+			setError(false);
 			refreshCart();
-			console.log(itemData.msg);
 		} catch (error) {
-			console.log(error);
+			setMessage(error.response?.data?.msg || "Hiba történt a módosításkor!");
+			setError(true);
 		}
 	};
 
@@ -44,6 +49,7 @@ const ProductCard = ({ data }) => {
 					</span>
 				</div>
 				<div className="card-actions justify-end">
+					<MyMessage message={message} error={error} setMessage={setMessage} />
 					<button className="btn btn-primary" onClick={handleAddToCart}>
 						Kosárba
 					</button>
